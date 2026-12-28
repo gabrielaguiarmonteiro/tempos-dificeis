@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://tg14px8wwni0"]
+
+[ext_resource type="Texture2D" uid="uid://bk1wj3j0x5r6s" path="res://Assets_Tempos_Dificeis/Mecanicas/Porta.png" id="1_i4fo3"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5lav1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1wx0n"]
+size = Vector2(10, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpfdb"]
+atlas = ExtResource("1_i4fo3")
+region = Rect2(39, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5lav1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpfdb")
+}],
+"loop": 1,
+"name": &"Sprite_Porta",
+"speed": 5.0
+}]
+
+[node name="Porta" type="RigidBody2D" unique_id=676927373]
+collision_layer = 32
+collision_mask = 7
+physics_material_override = SubResource("PhysicsMaterial_5lav1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=941969074]
+position = Vector2(-1, 0)
+scale = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_1wx0n")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1393606209]
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_5lav1")
+animation = &"Sprite_Porta"

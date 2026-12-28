@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dvf73m0h8iak8"]
+
+[ext_resource type="Script" uid="uid://cymundyl58ski" path="res://Cenas/Player_1/hud_vida_tom.gd" id="1_bnrhy"]
+[ext_resource type="Texture2D" uid="uid://dglhfd4tc6ok1" path="res://Assets_Tempos_Dificeis/Mecanicas/Vida/Vida_ANSIOSA.png" id="1_otpma"]
+[ext_resource type="Texture2D" uid="uid://bg2rin6rq67mj" path="res://Assets_Tempos_Dificeis/Mecanicas/Vida/Vida_Tom.png" id="2_bnrhy"]
+[ext_resource type="Texture2D" uid="uid://ciltu1kra4ooo" path="res://Assets_Tempos_Dificeis/Mecanicas/Vida/Borda.png" id="3_e48ek"]
+
+[node name="Hud_Vida_Tom" type="CanvasLayer" unique_id=903063729]
+script = ExtResource("1_bnrhy")
+
+[node name="Vida_ANSIOSA_Tom" type="Sprite2D" parent="." unique_id=991433758]
+position = Vector2(190, 70)
+scale = Vector2(5, 5)
+texture = ExtResource("1_otpma")
+
+[node name="Vida_Tom" type="Sprite2D" parent="." unique_id=306515459]
+position = Vector2(45, 70)
+scale = Vector2(4.68, 5)
+texture = ExtResource("2_bnrhy")
+centered = false
+offset = Vector2(-1, -8)
+
+[node name="Borda_Tom" type="Sprite2D" parent="." unique_id=67435390]
+position = Vector2(190, 70)
+scale = Vector2(5, 5)
+texture = ExtResource("3_e48ek")

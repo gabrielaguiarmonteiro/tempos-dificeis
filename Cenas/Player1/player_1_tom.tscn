@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://cw3v4dclre3ma"]
+
+[ext_resource type="Script" uid="uid://dwpuxkg3u3qox" path="res://Cenas/Player1/player_1_tom.gd" id="1_eum75"]
+[ext_resource type="Texture2D" uid="uid://ck4l0455x2ke4" path="res://Assets/Spr_Personagens/Tom.png" id="2_kurii"]
+[ext_resource type="Script" uid="uid://c4nhn5xoa7op3" path="res://Cenas/Player1/animacao_tom.gd" id="3_eum75"]
+[ext_resource type="Script" uid="uid://b3j4ft77dg4hw" path="res://Cenas/Player1/area_de_colisao_com_flora_por_tom.gd" id="4_afnld"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtli5"]
+atlas = ExtResource("2_kurii")
+region = Rect2(18, 1, 18, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d85su"]
+atlas = ExtResource("2_kurii")
+region = Rect2(18, 17, 18, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fipax"]
+atlas = ExtResource("2_kurii")
+region = Rect2(37, 0, 23, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vcwj"]
+atlas = ExtResource("2_kurii")
+region = Rect2(52, 17, 21, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgxtc"]
+atlas = ExtResource("2_kurii")
+region = Rect2(52, 33, 21, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_en0w8"]
+atlas = ExtResource("2_kurii")
+region = Rect2(0, 0, 18, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7j35"]
+atlas = ExtResource("2_kurii")
+region = Rect2(0, 17, 18, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vaooq"]
+atlas = ExtResource("2_kurii")
+region = Rect2(62, 1, 18, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5lav1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtli5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d85su")
+}],
+"loop": 1,
+"name": &"Tom_Andando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fipax")
+}],
+"loop": 1,
+"name": &"Tom_Ansiolitico",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vcwj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgxtc")
+}],
+"loop": 1,
+"name": &"Tom_Empurrando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_en0w8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_en0w8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7j35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7j35")
+}],
+"loop": 1,
+"name": &"Tom_Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vaooq")
+}],
+"loop": 1,
+"name": &"Tom_Pulando",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1wx0n"]
+size = Vector2(20, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5lav1"]
+size = Vector2(20, 21.944445)
+
+[node name="Player1_Tom" type="CharacterBody2D" unique_id=176814638]
+scale = Vector2(3.6, 3.6)
+collision_mask = 60
+script = ExtResource("1_eum75")
+vidaSanidadeTom = 1100.0
+
+[node name="Animacao_Tom" type="AnimatedSprite2D" parent="." unique_id=1323463389]
+position = Vector2(0, 0.5)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_5lav1")
+animation = &"Tom_Idle"
+autoplay = "Tom_Idle"
+script = ExtResource("3_eum75")
+
+[node name="Colisao_Tom" type="CollisionShape2D" parent="." unique_id=1844455762]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_1wx0n")
+
+[node name="AreaDeAnimacao_Tom" type="Area2D" parent="." unique_id=610381495]
+collision_mask = 2
+script = ExtResource("4_afnld")
+
+[node name="Colisao_AreaDeAnimacao_Tom" type="CollisionShape2D" parent="AreaDeAnimacao_Tom" unique_id=131032485]
+position = Vector2(0, 1)
+scale = Vector2(3, 1)
+shape = SubResource("RectangleShape2D_5lav1")
+
+[node name="Raio_ParaEmpurrar" type="RayCast2D" parent="." unique_id=981973729]
+rotation = 1.5707964
+target_position = Vector2(0, 12)
+collision_mask = 16
+
+[node name="Raio_ParaEmpurrar2" type="RayCast2D" parent="." unique_id=2130841000]
+rotation = 4.712389
+target_position = Vector2(0, 12)
+collision_mask = 16
+
+[node name="Raio_Baixo" type="RayCast2D" parent="." unique_id=590983821]
+position = Vector2(-10, 0)
+target_position = Vector2(0, 12)
+collision_mask = 28
+
+[node name="Raio_Baixo2" type="RayCast2D" parent="." unique_id=156513789]
+position = Vector2(10, 0)
+target_position = Vector2(0, 12)
+collision_mask = 28

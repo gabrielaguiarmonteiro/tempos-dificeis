@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://dhdx5roxxktgm"]
+
+[ext_resource type="Script" uid="uid://gbmrgllwk8sx" path="res://Cenas/Player2/player_2_flora.gd" id="1_u3ntd"]
+[ext_resource type="Texture2D" uid="uid://dwe8lglck6jxw" path="res://Assets/Spr_Personagens/flora2.png" id="2_ww00n"]
+[ext_resource type="Script" uid="uid://b7o80v5d70ntx" path="res://Cenas/Player2/animacao_flora.gd" id="3_t6hjw"]
+[ext_resource type="Script" uid="uid://dqr3oeltxp0yo" path="res://Cenas/Player2/area_da_animacao_flora.gd" id="4_311gc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1aw6"]
+atlas = ExtResource("2_ww00n")
+region = Rect2(2, 39, 12, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rdf0"]
+atlas = ExtResource("2_ww00n")
+region = Rect2(17, 39, 12, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33m3v"]
+atlas = ExtResource("2_ww00n")
+region = Rect2(32, 39, 12, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_311gc"]
+atlas = ExtResource("2_ww00n")
+region = Rect2(15, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60mh7"]
+atlas = ExtResource("2_ww00n")
+region = Rect2(64, 57, 13, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6hjw"]
+atlas = ExtResource("2_ww00n")
+region = Rect2(2, 0, 12, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ab8j"]
+atlas = ExtResource("2_ww00n")
+region = Rect2(49, 57, 12, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5lav1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1aw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rdf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_33m3v")
+}],
+"loop": 1,
+"name": &"Flora_Andando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_311gc")
+}],
+"loop": 1,
+"name": &"Flora_Ansiolitica",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60mh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60mh7")
+}],
+"loop": 1,
+"name": &"Flora_Caindo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6hjw")
+}],
+"loop": 1,
+"name": &"Flora_Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ab8j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ab8j")
+}],
+"loop": 1,
+"name": &"Flora_Pulando",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1wx0n"]
+size = Vector2(14, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5lav1"]
+
+[node name="Player2_Flora" type="CharacterBody2D" unique_id=664006412]
+scale = Vector2(4.6, 4.6)
+collision_layer = 2
+collision_mask = 124
+script = ExtResource("1_u3ntd")
+
+[node name="Animacao_Flora" type="AnimatedSprite2D" parent="." unique_id=283871264]
+scale = Vector2(1.1, 1.1)
+sprite_frames = SubResource("SpriteFrames_5lav1")
+animation = &"Flora_Idle"
+autoplay = "Flora_Idle"
+script = ExtResource("3_t6hjw")
+
+[node name="Colisao_Flora" type="CollisionShape2D" parent="." unique_id=467997714]
+shape = SubResource("RectangleShape2D_1wx0n")
+
+[node name="AreaDaAnimacao_Flora" type="Area2D" parent="." unique_id=610622329]
+collision_layer = 2
+script = ExtResource("4_311gc")
+
+[node name="Colisao_AreaDeAnimacao_Flora" type="CollisionShape2D" parent="AreaDaAnimacao_Flora" unique_id=2034197893]
+scale = Vector2(3, 1)
+shape = SubResource("RectangleShape2D_5lav1")
+
+[node name="Raio_ParaNaoEmpurrarEsq" type="RayCast2D" parent="." unique_id=643620018]
+position = Vector2(0, -9.6)
+rotation = 1.5707964
+target_position = Vector2(0, 8)
+collision_mask = 16
+
+[node name="Raio_ParaNaoEmpurrarEsq2" type="RayCast2D" parent="." unique_id=1727411296]
+position = Vector2(0, 9.6)
+rotation = -1.5707963
+target_position = Vector2(0, 8)
+collision_mask = 16
+
+[node name="Raio_ParaNaoEmpurrarDir" type="RayCast2D" parent="." unique_id=545544752]
+position = Vector2(0, -9.6)
+rotation = 4.712389
+scale = Vector2(0.9999998, 0.9999998)
+target_position = Vector2(0, 8)
+collision_mask = 16
+
+[node name="Raio_ParaNaoEmpurrarDir2" type="RayCast2D" parent="." unique_id=1094440770]
+position = Vector2(0, 9.6)
+rotation = 1.5707964
+scale = Vector2(0.9999996, 0.9999996)
+target_position = Vector2(0, 8)
+collision_mask = 16
+
+[node name="Raio_Baixo" type="RayCast2D" parent="." unique_id=890684951]
+position = Vector2(-7, 0)
+target_position = Vector2(0, 10)
+collision_mask = 16
+
+[node name="Raio_Baixo2" type="RayCast2D" parent="." unique_id=1652804796]
+position = Vector2(7, 0)
+target_position = Vector2(0, 10)
+collision_mask = 16
+
+[connection signal="FloraPertoTom" from="AreaDaAnimacao_Flora" to="." method="_resultadoDaColisaoArea2DdaFlora"]
+[connection signal="body_entered" from="AreaDaAnimacao_Flora" to="AreaDaAnimacao_Flora" method="_seTomEstaProximoDaArea2D"]
+[connection signal="body_exited" from="AreaDaAnimacao_Flora" to="AreaDaAnimacao_Flora" method="_seTomNaoEstaProximoDaArea2D"]

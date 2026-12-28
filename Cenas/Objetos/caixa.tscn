@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ce540i8sb8l83"]
+
+[ext_resource type="Script" uid="uid://7praal5aubtd" path="res://Cenas/Objetos/caixa.gd" id="1_iclr6"]
+[ext_resource type="Texture2D" uid="uid://bxi4bvu2sn8qo" path="res://Assets_Tempos_Dificeis/Mecanicas/caixa_v2.png" id="2_iclr6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5lav1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_piedb"]
+size = Vector2(32, 9)
+
+[node name="Caixa" type="CharacterBody2D" unique_id=1661301649 groups=["Caixa"]]
+collision_layer = 16
+collision_mask = 15
+script = ExtResource("1_iclr6")
+
+[node name="Sprite_Caixa" type="Sprite2D" parent="." unique_id=235281292]
+position = Vector2(9.536743e-07, 2.3841858e-07)
+texture = ExtResource("2_iclr6")
+
+[node name="Colisao_Caixa" type="CollisionShape2D" parent="." unique_id=953096490]
+scale = Vector2(4.8, 4.8)
+shape = SubResource("RectangleShape2D_5lav1")
+
+[node name="Colisao_caixa_piso" type="CollisionShape2D" parent="." unique_id=977692330]
+position = Vector2(0, -34.5)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_piedb")

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bf6w6fxx83squ"]
+
+[ext_resource type="Script" uid="uid://bm6bvsxcpciu4" path="res://Cenas/Telas/tela_game_over.gd" id="1_6cf1h"]
+[ext_resource type="Texture2D" uid="uid://bax4dqr2ux8vw" path="res://Assets/Cenários e Telas de Fundo/TELA GAME OVER.png" id="2_eeyfg"]
+[ext_resource type="AudioStream" uid="uid://dk7mbwt6xkgnj" path="res://Assets/Sons/mfcc-fanfare-triumph-triumphant-music-357757-1.mp3.mp3" id="3_ggegr"]
+
+[node name="Tela Game Over" type="Control" unique_id=1036314303]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6cf1h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=398944791]
+position = Vector2(640, 400)
+scale = Vector2(0.8333334, 0.78125)
+texture = ExtResource("2_eeyfg")
+
+[node name="Jogar de Novo" type="Button" parent="." unique_id=588116988]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.0
+offset_top = 206.0
+offset_right = 340.0
+offset_bottom = 279.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="Voltar para Inicio" type="Button" parent="." unique_id=489454206]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -147.0
+offset_top = -57.0
+offset_right = 351.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 0
+flat = true
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="." unique_id=1531545423]
+stream = ExtResource("3_ggegr")
+
+[connection signal="pressed" from="Jogar de Novo" to="." method="_on_jogar_de_novo_pressed"]
+[connection signal="pressed" from="Voltar para Inicio" to="." method="_on_voltar_para_inicio_pressed"]

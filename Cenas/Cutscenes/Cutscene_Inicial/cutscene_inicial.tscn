@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://c37fwaxhgnamt"]
+
+[ext_resource type="Script" uid="uid://brerubxuxo011" path="res://Cenas/Cutscenes/Cutscene_Inicial/cutscene_inicial.gd" id="1_wshou"]
+[ext_resource type="Script" uid="uid://bdy7msd02p7k1" path="res://Cenas/Cutscenes/Cutscene_Inicial/ci_dialogo.gd" id="2_3acra"]
+[ext_resource type="Texture2D" uid="uid://b7re30siyt7dc" path="res://Assets/Cutscenes/Cutscene-Inicial-1.png" id="2_5lwpf"]
+[ext_resource type="Texture2D" uid="uid://kjhnkfgijy0g" path="res://Assets/Cutscenes/TelaPreta_1.png" id="2_752c0"]
+[ext_resource type="Texture2D" uid="uid://h4asr5slwkp7" path="res://Assets/Cutscenes/Cutscene-Inicial-2.png" id="3_pr55t"]
+[ext_resource type="Texture2D" uid="uid://w78akt0ogwci" path="res://Assets/Cutscenes/Cutscene-Inicial-3.png" id="4_752c0"]
+[ext_resource type="Texture2D" uid="uid://5vnspodibb3" path="res://Assets/Cutscenes/Cutscene-Inicial-4.png" id="5_7ml48"]
+[ext_resource type="FontFile" uid="uid://c6wgvjaoan8m4" path="res://Assets/Fontes/Fonte.ttf" id="7_7ml48"]
+[ext_resource type="AudioStream" uid="uid://dk7mbwt6xkgnj" path="res://Assets/Sons/mfcc-fanfare-triumph-triumphant-music-357757-1.mp3.mp3" id="7_pr55t"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v4w47"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ml48"]
+bg_color = Color(0.56078434, 0.28235295, 0.14901961, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.32787234, 0.1530686, 0.068943255, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+
+[node name="CutsceneInicial" type="Control" unique_id=141791064]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wshou")
+telaEspera = ExtResource("2_752c0")
+imagemCI1 = ExtResource("2_5lwpf")
+imagemCI2 = ExtResource("3_pr55t")
+imagemCI3 = ExtResource("4_752c0")
+imagemCI4 = ExtResource("5_7ml48")
+
+[node name="CI_Imagem" type="TextureRect" parent="." unique_id=629206917]
+layout_mode = 0
+offset_right = 1285.0
+offset_bottom = 800.0
+texture = SubResource("CompressedTexture2D_v4w47")
+
+[node name="CI_Dialogo" type="RichTextLabel" parent="." unique_id=980777018]
+visible = false
+layout_mode = 0
+offset_left = 40.0
+offset_top = 540.0
+offset_right = 1240.0
+offset_bottom = 765.0
+theme_override_colors/default_color = Color(0.105882354, 0.09411765, 0.06666667, 1)
+theme_override_fonts/normal_font = ExtResource("7_7ml48")
+theme_override_font_sizes/normal_font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_7ml48")
+bbcode_enabled = true
+script = ExtResource("2_3acra")
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="." unique_id=1357311197]
+stream = ExtResource("7_pr55t")
+volume_db = -15.0
+
+[node name="Label" type="Label" parent="." unique_id=84527401]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -112.5
+offset_right = 112.5
+offset_bottom = 26.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("7_7ml48")
+theme_override_font_sizes/font_size = 20
+text = "Caso queira pular a cena, aperte E."

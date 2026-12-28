@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dngmvkyr4xaiv"]
+
+[ext_resource type="Texture2D" uid="uid://b2x05dkv7oxcm" path="res://Assets/Cenários e Telas de Fundo/TELA CRÉDITOS FUNDO.png" id="1_4l1a5"]
+[ext_resource type="FontFile" uid="uid://c6wgvjaoan8m4" path="res://Assets/Fontes/Fonte.ttf" id="1_ftmom"]
+[ext_resource type="Script" uid="uid://bfke75wo2yoa5" path="res://Cenas/Telas/tela_créditos.gd" id="1_u3c1f"]
+[ext_resource type="AudioStream" uid="uid://c7e178482qms4" path="res://Assets/Sons/Som-Menu.wav" id="4_u3c1f"]
+
+[node name="Tela Créditos" type="Control" unique_id=489109767]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u3c1f")
+
+[node name="Imagem Fundo" type="Sprite2D" parent="." unique_id=702837236]
+position = Vector2(640, 400)
+scale = Vector2(0.83, 0.78)
+texture = ExtResource("1_4l1a5")
+
+[node name="Volta pro Inicio" type="Button" parent="." unique_id=1625375508]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -138.0
+offset_top = -80.0
+offset_right = 344.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_ftmom")
+theme_override_font_sizes/font_size = 30
+flat = true
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="." unique_id=728133218]
+stream = ExtResource("4_u3c1f")
+autoplay = true
+
+[connection signal="pressed" from="Volta pro Inicio" to="." method="_on_volta_pro_inicio_pressed"]
+[connection signal="finished" from="Audio" to="." method="_on_audio_finished"]

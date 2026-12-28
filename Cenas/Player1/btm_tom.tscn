@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c6yitc7ux0xrx"]
+
+[ext_resource type="Script" uid="uid://ckefkalwxhtqx" path="res://Cenas/Player_1/botao_tom.gd" id="1_b5enb"]
+[ext_resource type="Texture2D" uid="uid://drvve1nv1cny7" path="res://Assets_Tempos_Dificeis/Mecanicas/botões.png" id="2_15bce"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtd1g"]
+atlas = ExtResource("2_15bce")
+region = Rect2(0, 0, 30, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1d2x"]
+atlas = ExtResource("2_15bce")
+region = Rect2(32, 0, 30, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5lav1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtd1g")
+}],
+"loop": 1,
+"name": &"Btm_Normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1d2x")
+}],
+"loop": 1,
+"name": &"Btm_Pressionado",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1wx0n"]
+size = Vector2(30, 6)
+
+[node name="Btm_Tom" type="Area2D" unique_id=1878018038]
+scale = Vector2(3, 3)
+collision_layer = 8
+script = ExtResource("1_b5enb")
+
+[node name="Animacao_Btm" type="AnimatedSprite2D" parent="." unique_id=369542726]
+position = Vector2(0, -3)
+sprite_frames = SubResource("SpriteFrames_5lav1")
+animation = &"Btm_Pressionado"
+
+[node name="Colisao_Btm" type="CollisionShape2D" parent="." unique_id=1435950742]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_1wx0n")
+
+[connection signal="body_entered" from="." to="." method="_btmPressionado_Entered"]
+[connection signal="btmTomPressionado" from="." to="." method="_on_btm_tom_pressionado"]

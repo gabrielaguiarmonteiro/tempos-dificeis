@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://wlet1urmjugb"]
+
+[ext_resource type="Script" uid="uid://cfw0da31hati6" path="res://Cenas/Player_2/botao_flora.gd" id="1_mggix"]
+[ext_resource type="Texture2D" uid="uid://drvve1nv1cny7" path="res://Assets_Tempos_Dificeis/Mecanicas/botões.png" id="1_q3fbw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mggix"]
+atlas = ExtResource("1_q3fbw")
+region = Rect2(0, 16, 30, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5oex"]
+atlas = ExtResource("1_q3fbw")
+region = Rect2(32, 16, 30, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1wx0n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mggix")
+}],
+"loop": 1,
+"name": &"Btm_Normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5oex")
+}],
+"loop": 1,
+"name": &"Btm_Pressionado",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5lav1"]
+size = Vector2(30, 4)
+
+[node name="Btm_Flora" type="Area2D" unique_id=1940279702]
+scale = Vector2(3, 3)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_mggix")
+
+[node name="Animacao_Btm" type="AnimatedSprite2D" parent="." unique_id=973694332]
+sprite_frames = SubResource("SpriteFrames_1wx0n")
+animation = &"Btm_Normal"
+
+[node name="Colisao_Btm" type="CollisionShape2D" parent="." unique_id=137770099]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_5lav1")
+
+[connection signal="body_entered" from="." to="." method="_btmPressionado_Entered"]
+[connection signal="btmFloraPressionado" from="." to="." method="_on_btm_flora_pressionado"]
